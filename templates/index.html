@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de gestión de pedidos Telepizza Alagón</title>
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" style="display:none">
+    <div class="login-box">
+      <div class="login-header">
+        <i class="ti ti-pizza" style="font-size:48px;color:var(--red)"></i>
+        <h1>Telepizza Alagón</h1>
+        <p>Inicia sesión para continuar</p>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Usuario</label>
+        <input type="text" id="login-user-input" class="form-input" placeholder="Tu usuario..." list="login-users-list">
+        <datalist id="login-users-list"></datalist>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contraseña</label>
+        <input type="password" id="login-pass-input" class="form-input" placeholder="••••">
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;height:48px" onclick="login()">
+        Entrar al sistema
+      </button>
+    </div>
+  </div>
+
+  <!-- Main App Content -->
+  <div id="app" style="display:none">
+    <div class="topbar">
+      <div class="topbar-logo"><i class="ti ti-pizza" aria-hidden="true"></i> Telepizza Alagón</div>
+      <div class="topbar-user">
+        <button class="btn-icon" style="color: white; margin-right: 10px;" onclick="toggleDarkMode()">
+          <i class="ti ti-moon" id="dark-mode-icon"></i>
+        </button>
+        <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.1);padding:4px 12px;border-radius:20px;border:1px solid rgba(255,255,255,0.2)">
+          <i class="ti ti-user-circle" aria-hidden="true"></i>
+          <span id="user-display-name" style="font-weight:600">Usuario</span>
+          <span id="user-display-role" class="badge" style="font-size:10px;padding:2px 6px">Admin</span>
+          <button class="btn-icon" style="color:#fff;padding:2px" title="Cerrar sesión" onclick="logout()">
+            <i class="ti ti-logout" style="font-size:18px"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="navbar">
+      <div class="nav-container">
+        <button class="nav-btn active" onclick="cambiarVista('dashboard', this)" id="btn-dashboard">
+          <i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard
+        </button>
+        <button class="nav-btn" onclick="cambiarVista('pedidos', this)" id="btn-pedidos">
+          <i class="ti ti-clipboard-list" aria-hidden="true"></i> Pedidos
+        </button>
+        <button class="nav-btn" onclick="cambiarVista('clientes', this)" id="btn-clientes">
+          <i class="ti ti-users" aria-hidden="true"></i> Clientes
+        </button>
+        <button class="nav-btn" onclick="cambiarVista('historico', this)" id="btn-historico">
+          <i class="ti ti-history" aria-hidden="true"></i> Histórico
+        </button>
+        <button class="nav-btn" id="btn-empleados" onclick="cambiarVista('empleados', this)">
+          <i class="ti ti-id-badge" aria-hidden="true"></i> Empleados
+        </button>
+      </div>
+    </nav>
+    <div class="content" id="main-content"></div>
+  </div>
+
+  <div class="notif" id="notif"></div>
+
+  <script src="static/script.js"></script>
+</body>
+</html>
